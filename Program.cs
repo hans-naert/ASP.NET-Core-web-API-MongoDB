@@ -45,6 +45,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Enable default documents like index.html (must come before StaticFiles)
+app.UseDefaultFiles();
 // Serve files from wwwroot (static web assets)
 app.UseStaticFiles();
 
@@ -56,5 +58,7 @@ app.MapHub<ChatHub>("/chatHub");
 
 // Map Razor Pages
 app.MapRazorPages();
+
+app.MapFallbackToFile("/app/{*path}", "/app/index.html");
 
 app.Run();
