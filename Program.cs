@@ -12,6 +12,9 @@ builder.Services.Configure<BookStoreDatabaseSettings>(
 
 builder.Services.AddSingleton<BooksService>();
 
+// Enable Razor Pages
+builder.Services.AddRazorPages();
+
 builder.Services.AddCors(
   o => o.AddPolicy("CorsPolicy", builder => { builder 
         .AllowAnyMethod() 
@@ -42,10 +45,16 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Serve files from wwwroot (static web assets)
+app.UseStaticFiles();
+
 app.UseAuthorization();
 
 app.MapControllers();
 
 app.MapHub<ChatHub>("/chatHub");
+
+// Map Razor Pages
+app.MapRazorPages();
 
 app.Run();
